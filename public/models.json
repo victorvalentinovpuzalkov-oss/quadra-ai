@@ -1,0 +1,181 @@
+[
+  {
+    "name": "TinyLlama 1.1B",
+    "model": "tinyllama",
+    "type": "Text",
+    "tier": "Lite",
+    "ram": 2,
+    "disk": 1.1
+  },
+  {
+    "name": "Phi 3 Mini",
+    "model": "phi3:mini",
+    "type": "Chat",
+    "tier": "Lite",
+    "ram": 4,
+    "disk": 2.2
+  },
+  {
+    "name": "Phi 3.5 Mini",
+    "model": "phi3.5",
+    "type": "Chat",
+    "tier": "Lite",
+    "ram": 4,
+    "disk": 2.5
+  },
+  {
+    "name": "Gemma 2B",
+    "model": "gemma:2b",
+    "type": "Text",
+    "tier": "Lite",
+    "ram": 4,
+    "disk": 1.7
+  },
+  {
+    "name": "Qwen 2.5 3B",
+    "model": "qwen2.5:3b",
+    "type": "Chat",
+    "tier": "Lite",
+    "ram": 4,
+    "disk": 2
+  },
+  {
+    "name": "SmolLM 3B",
+    "model": "smollm",
+    "type": "Text",
+    "tier": "Lite",
+    "ram": 4,
+    "disk": 2
+  },
+
+  {
+    "name": "Llama 3.2 3B",
+    "model": "llama3.2:3b",
+    "type": "Chat",
+    "tier": "Basic",
+    "ram": 6,
+    "disk": 2
+  },
+  {
+    "name": "Mistral 7B",
+    "model": "mistral:7b",
+    "type": "Chat",
+    "tier": "Basic",
+    "ram": 8,
+    "disk": 4.1
+  },
+  {
+    "name": "Gemma 7B",
+    "model": "gemma:7b",
+    "type": "Text",
+    "tier": "Basic",
+    "ram": 8,
+    "disk": 5
+  },
+  {
+    "name": "Qwen 2.5 7B",
+    "model": "qwen2.5:7b",
+    "type": "Chat",
+    "tier": "Basic",
+    "ram": 8,
+    "disk": 4.7
+  },
+  {
+    "name": "OpenHermes 7B",
+    "model": "openhermes",
+    "type": "Chat",
+    "tier": "Basic",
+    "ram": 8,
+    "disk": 4
+  },
+
+  {
+    "name": "Llama 3.1 8B",
+    "model": "llama3.1:8b",
+    "type": "Text",
+    "tier": "Pro",
+    "ram": 8,
+    "disk": 4.7
+  },
+  {
+    "name": "Llama 3.2 11B Vision",
+    "model": "llama3.2-vision",
+    "type": "Vision",
+    "tier": "Pro",
+    "ram": 16,
+    "disk": 7
+  },
+  {
+    "name": "Qwen 2.5 14B",
+    "model": "qwen2.5:14b",
+    "type": "Chat",
+    "tier": "Pro",
+    "ram": 16,
+    "disk": 9
+  },
+  {
+    "name": "DeepSeek Coder 6.7B",
+    "model": "deepseek-coder",
+    "type": "Code",
+    "tier": "Pro",
+    "ram": 16,
+    "disk": 7
+  },
+  {
+    "name": "CodeLlama 13B",
+    "model": "codellama:13b",
+    "type": "Code",
+    "tier": "Pro",
+    "ram": 16,
+    "disk": 8
+  },
+  {
+    "name": "Mixtral 8x7B",
+    "model": "mixtral:8x7b",
+    "type": "Chat",
+    "tier": "Pro",
+    "ram": 24,
+    "disk": 26
+  },
+
+  {
+    "name": "Llama 3.1 70B",
+    "model": "llama3.1:70b",
+    "type": "Chat",
+    "tier": "Max",
+    "ram": 64,
+    "disk": 40
+  },
+  {
+    "name": "Qwen 2.5 72B",
+    "model": "qwen2.5:72b",
+    "type": "Chat",
+    "tier": "Max",
+    "ram": 64,
+    "disk": 45
+  },
+  {
+    "name": "DeepSeek Coder 33B",
+    "model": "deepseek-coder:33b",
+    "type": "Code",
+    "tier": "Max",
+    "ram": 48,
+    "disk": 20
+  },
+  {
+    "name": "Mixtral 8x22B",
+    "model": "mixtral:8x22b",
+    "type": "Chat",
+    "tier": "Max",
+    "ram": 64,
+    "disk": 80
+  },
+  {
+    "name": "Command R+",
+    "model": "command-r-plus",
+    "type": "Chat",
+    "tier": "Max",
+    "ram": 48,
+    "disk": 35
+  }
+]

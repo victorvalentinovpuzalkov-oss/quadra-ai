@@ -1,324 +1,135 @@
-# Quadra AI
-
-> La piattaforma open-source per installare, gestire ed eseguire modelli AI locali con Ollama.
-
----
-
-# Cos'è Quadra AI
-
-Quadra AI è un'interfaccia moderna sviluppata con Next.js che permette di utilizzare modelli di Intelligenza Artificiale direttamente sul proprio computer.
-
-L'obiettivo del progetto è rendere Ollama semplice da usare anche per chi non ha esperienza con il terminale.
-
-Con pochi click è possibile:
-
-- visualizzare i modelli disponibili
-- scaricare nuovi modelli
-- vedere quelli installati
-- avviarli
-- gestire tutto da una sola interfaccia
-
-Non vengono utilizzate API esterne.
-
-Tutta l'elaborazione avviene sul computer dell'utente.
-
----
-
-# Caratteristiche
-
-✅ Interfaccia moderna
-
-✅ Nessun account richiesto
-
-✅ Funziona completamente offline
-
-✅ Download dei modelli con un click
-
-✅ Avvio dei modelli
-
-✅ Rilevamento automatico dei modelli installati
-
-✅ Compatibile con tutti i modelli Ollama
-
-✅ Open Source
-
----
-
-# Tecnologie utilizzate
-
-- Next.js
-- React
-- TypeScript
-- CSS
-- Node.js
-- Ollama
-
----
-
-# Requisiti
-
-Prima di utilizzare Quadra AI è necessario avere installato:
-
-## Windows 10 / 11
-
-oppure
-
-## macOS
-
-oppure
-
-## Linux
-
----
-
-## Node.js
-
-https://nodejs.org
-
-Versione consigliata:
-
-18+
-
----
-
-## Git
-
-https://git-scm.com
-
----
-
-## Ollama
-
+Quadra AI
+Quadra AI is an open-source desktop/web interface designed to simplify the discovery, installation, and management of local AI models using Ollama.
+Instead of using the command line, Quadra AI provides a clean, modern interface where users can browse AI models, install them with a single click, launch them locally, and view the hardware requirements before downloading.
+The project is focused on making local AI accessible to everyone, from beginners to advanced users, while keeping everything completely offline.
+Features
+Modern and responsive interface built with Next.js
+One-click installation of Ollama models
+Launch models directly from the interface
+Automatic detection of installed models
+Model categories (Chat, Code, Vision, Text)
+Hardware requirement display
+RAM and storage estimation
+Lightweight UI with fast loading
+Works entirely on your own computer
+No cloud AI required
+No API keys required
+Free and open source
+Supported Models
+Quadra AI includes a curated catalog of popular Ollama models, including:
+TinyLlama
+Phi 3 Mini
+Phi 3.5
+Gemma
+Qwen
+Mistral
+Llama 3
+DeepSeek Coder
+CodeLlama
+Mixtral
+Command R+
+The list can easily be expanded by editing public/models.json.
+Requirements
+Before using Quadra AI you must install:
+Windows 10 or Windows 11
+Node.js 20+
+Git
+Ollama
+Download Ollama from:
 https://ollama.com
-
-Durante l'installazione lascia tutte le impostazioni predefinite.
-
-Una volta installato apri un terminale e verifica:
-
-```bash
+After installation, verify it works by running:
 ollama --version
-```
-
-Se viene mostrata la versione significa che Ollama è installato correttamente.
-
----
-
-# Installazione
-
-## 1 Clona il repository
-
-```bash
+Installation
+Clone the repository:
 git clone https://github.com/victorvalentinovpuzalkov-oss/quadra-ai.git
-```
-
----
-
-## 2 Entra nella cartella
-
-```bash
+Enter the project:
 cd quadra-ai
-```
-
----
-
-## 3 Installa le dipendenze
-
-```bash
+Install dependencies:
 npm install
-```
-
----
-
-## 4 Avvia il progetto
-
-```bash
+Run the development server:
 npm run dev
-```
-
----
-
-## 5 Apri il browser
-
-Vai su
-
-```
+Open:
 http://localhost:3000
-```
+How to Use
+1. Open Quadra AI
+Start the development server or launch the production build.
+The application will automatically check which Ollama models are already installed.
+2. Browse Models
+Each card shows:
+Model name
+Category
+Required RAM
+Required storage
+Tier
+3. Install a Model
+Click Download.
+Quadra AI automatically opens a PowerShell window and starts:
+ollama pull MODEL_NAME
+The terminal displays:
+download progress
+speed
+remaining time
+verification
+installation completion
+When finished, the interface updates automatically and the button changes to Launch.
+4. Launch a Model
+Press Launch.
+Quadra AI starts the selected Ollama model locally.
+5. Start Chatting
+Once the model is running, it is available through Ollama and can be used by compatible applications or APIs running on your local machine.
+Project Structure
+quadra-ai/
 
----
-
-# Come utilizzare Quadra AI
-
-## 1 Apri la pagina
-
-Comparirà la lista dei modelli disponibili.
-
----
-
-## 2 Scegli un modello
-
-Ogni card mostra:
-
-- Nome
-- Tipo
-- RAM consigliata
-- Spazio disco
-- Categoria
-
----
-
-## 3 Scarica il modello
-
-Premi
-
-```
-Scarica
-```
-
-Si aprirà automaticamente una finestra PowerShell.
-
-Qui Ollama mostrerà:
-
-- download
-- percentuale
-- velocità
-- tempo rimanente
-
-Attendi il completamento.
-
----
-
-## 4 Aggiorna la pagina
-
-Una volta terminato il download la card mostrerà:
-
-```
-Installato
-```
-
-e comparirà il pulsante
-
-```
-Avvia
-```
-
----
-
-## 5 Avvia il modello
-
-Premi
-
-```
-Avvia
-```
-
-Il modello verrà eseguito tramite Ollama.
-
----
-
-# Dove vengono salvati i modelli
-
-I modelli NON vengono salvati nella cartella del progetto.
-
-Sono gestiti direttamente da Ollama.
-
-Percorso Windows:
-
-```
-C:\Users\<utente>\.ollama\models
-```
-
-oppure
-
-```
-C:\Users\<utente>\AppData\Local\Ollama
-```
-
-a seconda della versione installata.
-
----
-
-# Modelli supportati
-
-Tra quelli presenti nel progetto:
-
-- TinyLlama
-- Phi 3 Mini
-- Phi 3.5
-- Gemma
-- Gemma 7B
-- Llama 3.1
-- Llama 3.2
-- Qwen
-- Mistral
-- Mixtral
-- SmolLM
-- DeepSeek Coder
-- CodeLlama
-- Command R+
-
-e qualsiasi altro modello compatibile con Ollama.
-
----
-
-# Struttura del progetto
-
-```
 app/
-components/
+ ├── api/
+ │    └── ollama/
+ ├── components/
+ ├── globals.css
+ ├── layout.tsx
+ └── page.tsx
+
 public/
+ └── models.json
+
 lib/
 
-api/
-└── ollama
-
-models.json
-```
-
----
-
-# Aggiornare i modelli
-
-Per aggiungere un nuovo modello basta modificare:
-
-```
+README.md
+package.json
+Adding New Models
+Open:
 public/models.json
-```
-
-aggiungendo un nuovo oggetto.
-
----
-
-# Licenza
-
-MIT License
-
----
-
-# Autore
-
-Victor Valentinov Puzalkov
-
-GitHub
-
-https://github.com/victorvalentinovpuzalkov-oss
-
----
-
-# Roadmap
-
-Prossime funzionalità:
-
-- chat integrata
-- cronologia conversazioni
-- ricerca modelli
-- aggiornamento automatico
-- installazione con barra di progresso
-- eliminazione modelli
-- benchmark hardware
-- GPU detection
-- supporto multi piattaforma completo
-- temi personalizzabili
-
-
-
+Example:
+{
+  "name": "Llama 3.2 3B",
+  "model": "llama3.2:3b",
+  "type": "Chat",
+  "tier": "Basic",
+  "ram": 6,
+  "disk": 2
+}
+Restart the application.
+The new model will automatically appear.
+Technologies Used
+Next.js
+React
+TypeScript
+CSS
+Ollama
+Node.js
+Notes
+Quadra AI is only a graphical interface.
+All AI inference runs locally through Ollama.
+No prompts, conversations, or models are sent to external servers.
+Future Roadmap
+Integrated local chat interface
+Conversation history
+Model search
+Automatic model updates
+GPU detection
+Download manager
+Download progress inside the web interface
+Model benchmarking
+Advanced settings
+Multi-language support
+License
+This project is released under the MIT License.

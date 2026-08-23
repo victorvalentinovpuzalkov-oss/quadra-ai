@@ -1,253 +1,108 @@
 import { NextResponse } from "next/server";
 import { exec } from "child_process";
+import {
+  OLLAMA_URL,
+  getModels,
+  getVersion,
+  pullStream,
+  warmModel,
+  type InstalledModel,
+} from "../../../lib/ollama";
 
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
-function runCommand(command: string): Promise<string> {
-
-  return new Promise((resolve, reject) => {
-
-    exec(command, (error, stdout, stderr) => {
-
+/** Ripiego sulla CLI quando il server HTTP di Ollama non risponde. */
+function listFromCli(): Promise<InstalledModel[]> {
+  return new Promise((resolve) => {
+    exec("ollama list", (error, stdout) => {
       if (error) {
-        reject(stderr || error.message);
+        resolve([]);
         return;
       }
 
-      resolve(stdout);
-
+      resolve(
+        stdout
+          .split("\n")
+          .slice(1)
+          .filter(Boolean)
+          .map((line) => ({ model: line.trim().split(/\s+/)[0] }))
+          .filter((m) => m.model.length > 0)
+      );
     });
-
   });
-
 }
-
-
-// Ollama universale
-function getOllamaCommand() {
-
-  return "ollama";
-
-}
-
-
-
 
 export async function GET() {
-
   try {
-
-
-    const ollama = getOllamaCommand();
-
-
-    const result = await runCommand(
-      `${ollama} list`
-    );
-
-
-
-    const models = result
-      .split("\n")
-      .slice(1)
-      .filter(Boolean)
-      .map((line) => ({
-
-        model: line
-          .trim()
-          .split(/\s+/)[0]
-
-      }));
-
-
+    const models = await getModels();
+    const version = await getVersion();
 
     return NextResponse.json({
-
-      models
-
+      online: true,
+      host: OLLAMA_URL,
+      version,
+      models,
     });
-
-
-
-  } catch (err) {
-
-
-    console.error(err);
-
+  } catch {
+    const models = await listFromCli();
 
     return NextResponse.json({
-
-      models: []
-
+      online: models.length > 0,
+      host: OLLAMA_URL,
+      version: null,
+      models,
     });
-
-
   }
-
 }
 
-
-
-
-
-
 export async function POST(req: Request) {
-
-
   try {
-
-
-    const body = await req.json();
-
-
-    const {
-      action,
-      model
-    } = body;
-
-
-
-    console.log("ACTION:", action);
-    console.log("MODEL:", model);
-
-
-
+    const { action, model } = await req.json();
 
     if (!model) {
-
-
-      return NextResponse.json(
-
-        {
-          error:"Modello mancante"
-        },
-
-        {
-          status:400
-        }
-
-      );
-
+      return NextResponse.json({ error: "Modello mancante" }, { status: 400 });
     }
 
+    if (action === "pull") {
+      const upstream = await pullStream(model);
 
-
-
-    const ollama = getOllamaCommand();
-
-
-
-
-
-    // DOWNLOAD MODELLO
-
-    if(action === "pull") {
-
-
-      console.log(
-        "Download:",
-        model
-      );
-
-
-
-      exec(
-
-        `cmd.exe /c start "Ollama Download" cmd.exe /k "${ollama} pull ${model}"`
-
-      );
-
-
-
-      return NextResponse.json({
-
-        success:true,
-
-        message:"Download avviato"
-
-      });
-
-
-    }
-
-
-
-
-
-
-
-    // AVVIO MODELLO
-
-    if(action === "run") {
-
-
-
-      console.log(
-        "Avvio:",
-        model
-      );
-
-
-
-      exec(
-
-        `cmd.exe /c start "Ollama Chat" cmd.exe /k "${ollama} run ${model}"`
-
-      );
-
-
-
-      return NextResponse.json({
-
-        success:true,
-
-        message:"Modello avviato"
-
-      });
-
-
-    }
-
-
-
-
-
-
-    return NextResponse.json(
-
-      {
-        error:"Azione non valida"
-      },
-
-      {
-        status:400
+      if (!upstream.ok || !upstream.body) {
+        return NextResponse.json(
+          { error: await upstream.text() },
+          { status: 502 }
+        );
       }
 
-    );
+      // Il download prosegue in background: la risposta torna subito.
+      void (async () => {
+        const reader = upstream.body!.getReader();
+        while (true) {
+          const { done } = await reader.read();
+          if (done) break;
+        }
+      })().catch(() => {});
 
+      return NextResponse.json({
+        success: true,
+        message: "Download avviato",
+      });
+    }
 
+    if (action === "run") {
+      await warmModel(model);
 
+      return NextResponse.json({
+        success: true,
+        message: "Modello caricato",
+        chatUrl: `/chat?model=${encodeURIComponent(model)}`,
+      });
+    }
 
-
-  } catch(err) {
-
-
+    return NextResponse.json({ error: "Azione non valida" }, { status: 400 });
+  } catch (err) {
     console.error(err);
 
-
-
-    return NextResponse.json(
-
-      {
-        error:String(err)
-      },
-
-      {
-        status:500
-      }
-
-    );
-
-
+    return NextResponse.json({ error: String(err) }, { status: 500 });
   }
-
 }

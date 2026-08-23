@@ -1,17 +1,275 @@
 [
   {
+    "name": "All MiniLM",
+    "model": "all-minilm",
+    "type": "Embedding",
+    "tier": "1 – 5 GB",
+    "ram": 1,
+    "disk": 0.05
+  },
+  {
+    "name": "BGE Large",
+    "model": "bge-large",
+    "type": "Embedding",
+    "tier": "1 – 5 GB",
+    "ram": 2,
+    "disk": 0.7
+  },
+  {
+    "name": "BGE M3",
+    "model": "bge-m3",
+    "type": "Embedding",
+    "tier": "1 – 5 GB",
+    "ram": 2,
+    "disk": 1.2
+  },
+  {
+    "name": "Falcon 3 1B",
+    "model": "falcon3:1b",
+    "type": "Text",
+    "tier": "1 – 5 GB",
+    "ram": 2,
+    "disk": 0.9
+  },
+  {
+    "name": "Gemma 3 1B",
+    "model": "gemma3:1b",
+    "type": "Chat",
+    "tier": "1 – 5 GB",
+    "ram": 2,
+    "disk": 0.8
+  },
+  {
+    "name": "Granite Embedding",
+    "model": "granite-embedding:278m",
+    "type": "Embedding",
+    "tier": "1 – 5 GB",
+    "ram": 2,
+    "disk": 0.6
+  },
+  {
+    "name": "MxBai Embed Large",
+    "model": "mxbai-embed-large",
+    "type": "Embedding",
+    "tier": "1 – 5 GB",
+    "ram": 2,
+    "disk": 0.7
+  },
+  {
+    "name": "Nomic Embed Text",
+    "model": "nomic-embed-text",
+    "type": "Embedding",
+    "tier": "1 – 5 GB",
+    "ram": 2,
+    "disk": 0.3
+  },
+  {
+    "name": "Paraphrase Multilingual",
+    "model": "paraphrase-multilingual",
+    "type": "Embedding",
+    "tier": "1 – 5 GB",
+    "ram": 2,
+    "disk": 0.6
+  },
+  {
+    "name": "Qwen 2.5 0.5B",
+    "model": "qwen2.5:0.5b",
+    "type": "Chat",
+    "tier": "1 – 5 GB",
+    "ram": 2,
+    "disk": 0.4
+  },
+  {
+    "name": "Qwen 3 0.6B",
+    "model": "qwen3:0.6b",
+    "type": "Chat",
+    "tier": "1 – 5 GB",
+    "ram": 2,
+    "disk": 0.5
+  },
+  {
+    "name": "Snowflake Arctic Embed 2",
+    "model": "snowflake-arctic-embed2",
+    "type": "Embedding",
+    "tier": "1 – 5 GB",
+    "ram": 2,
+    "disk": 1.2
+  },
+  {
+    "name": "TinyDolphin 1.1B",
+    "model": "tinydolphin",
+    "type": "Chat",
+    "tier": "1 – 5 GB",
+    "ram": 2,
+    "disk": 0.6,
+    "uncensored": true
+  },
+  {
     "name": "TinyLlama 1.1B",
     "model": "tinyllama",
     "type": "Text",
-    "tier": "Lite",
+    "tier": "1 – 5 GB",
     "ram": 2,
     "disk": 1.1
+  },
+  {
+    "name": "Granite 3.1 MoE 1B",
+    "model": "granite3.1-moe:1b",
+    "type": "Chat",
+    "tier": "1 – 5 GB",
+    "ram": 3,
+    "disk": 1.4
+  },
+  {
+    "name": "InternLM 2 1.8B",
+    "model": "internlm2:1.8b",
+    "type": "Chat",
+    "tier": "1 – 5 GB",
+    "ram": 3,
+    "disk": 1.1
+  },
+  {
+    "name": "Llama 3.2 1B",
+    "model": "llama3.2:1b",
+    "type": "Chat",
+    "tier": "1 – 5 GB",
+    "ram": 3,
+    "disk": 1.3
+  },
+  {
+    "name": "Qwen 2.5 1.5B",
+    "model": "qwen2.5:1.5b",
+    "type": "Chat",
+    "tier": "1 – 5 GB",
+    "ram": 3,
+    "disk": 1
+  },
+  {
+    "name": "Qwen 3 1.7B",
+    "model": "qwen3:1.7b",
+    "type": "Chat",
+    "tier": "1 – 5 GB",
+    "ram": 3,
+    "disk": 1.4
+  },
+  {
+    "name": "Reader LM 1.5B",
+    "model": "reader-lm:1.5b",
+    "type": "Text",
+    "tier": "1 – 5 GB",
+    "ram": 3,
+    "disk": 1
+  },
+  {
+    "name": "SmolLM 2 1.7B",
+    "model": "smollm2:1.7b",
+    "type": "Text",
+    "tier": "1 – 5 GB",
+    "ram": 3,
+    "disk": 1.8
+  },
+  {
+    "name": "StableLM 2 1.6B",
+    "model": "stablelm2:1.6b",
+    "type": "Text",
+    "tier": "1 – 5 GB",
+    "ram": 3,
+    "disk": 1
+  },
+  {
+    "name": "DeepScaleR 1.5B",
+    "model": "deepscaler:1.5b",
+    "type": "Reasoning",
+    "tier": "1 – 5 GB",
+    "ram": 4,
+    "disk": 1.1
+  },
+  {
+    "name": "DeepSeek R1 1.5B",
+    "model": "deepseek-r1:1.5b",
+    "type": "Reasoning",
+    "tier": "1 – 5 GB",
+    "ram": 4,
+    "disk": 1.1
+  },
+  {
+    "name": "Dolphin Phi 2.7B",
+    "model": "dolphin-phi:2.7b",
+    "type": "Chat",
+    "tier": "1 – 5 GB",
+    "ram": 4,
+    "disk": 1.6,
+    "uncensored": true
+  },
+  {
+    "name": "EXAONE 3.5 2.4B",
+    "model": "exaone3.5:2.4b",
+    "type": "Chat",
+    "tier": "1 – 5 GB",
+    "ram": 4,
+    "disk": 1.6
+  },
+  {
+    "name": "Falcon 3 3B",
+    "model": "falcon3:3b",
+    "type": "Text",
+    "tier": "1 – 5 GB",
+    "ram": 4,
+    "disk": 2
+  },
+  {
+    "name": "Gemma 2 2B",
+    "model": "gemma2:2b",
+    "type": "Chat",
+    "tier": "1 – 5 GB",
+    "ram": 4,
+    "disk": 1.6
+  },
+  {
+    "name": "Gemma 2B",
+    "model": "gemma:2b",
+    "type": "Text",
+    "tier": "1 – 5 GB",
+    "ram": 4,
+    "disk": 1.7
+  },
+  {
+    "name": "Granite 3.1 Dense 2B",
+    "model": "granite3.1-dense:2b",
+    "type": "Chat",
+    "tier": "1 – 5 GB",
+    "ram": 4,
+    "disk": 1.6
+  },
+  {
+    "name": "Moondream 2",
+    "model": "moondream",
+    "type": "Vision",
+    "tier": "1 – 5 GB",
+    "ram": 4,
+    "disk": 1.7
+  },
+  {
+    "name": "Nemotron Mini 4B",
+    "model": "nemotron-mini",
+    "type": "Chat",
+    "tier": "1 – 5 GB",
+    "ram": 4,
+    "disk": 2.7
+  },
+  {
+    "name": "Orca Mini 3B",
+    "model": "orca-mini:3b",
+    "type": "Chat",
+    "tier": "1 – 5 GB",
+    "ram": 4,
+    "disk": 1.9
   },
   {
     "name": "Phi 3 Mini",
     "model": "phi3:mini",
     "type": "Chat",
-    "tier": "Lite",
+    "tier": "1 – 5 GB",
     "ram": 4,
     "disk": 2.2
   },
@@ -19,64 +277,338 @@
     "name": "Phi 3.5 Mini",
     "model": "phi3.5",
     "type": "Chat",
-    "tier": "Lite",
+    "tier": "1 – 5 GB",
     "ram": 4,
     "disk": 2.5
-  },
-  {
-    "name": "Gemma 2B",
-    "model": "gemma:2b",
-    "type": "Text",
-    "tier": "Lite",
-    "ram": 4,
-    "disk": 1.7
   },
   {
     "name": "Qwen 2.5 3B",
     "model": "qwen2.5:3b",
     "type": "Chat",
-    "tier": "Lite",
+    "tier": "1 – 5 GB",
     "ram": 4,
     "disk": 2
+  },
+  {
+    "name": "SmallThinker 3B",
+    "model": "smallthinker:3b",
+    "type": "Reasoning",
+    "tier": "1 – 5 GB",
+    "ram": 4,
+    "disk": 1.9
   },
   {
     "name": "SmolLM 3B",
     "model": "smollm",
     "type": "Text",
-    "tier": "Lite",
+    "tier": "1 – 5 GB",
     "ram": 4,
     "disk": 2
   },
-
+  {
+    "name": "Stable Code 3B",
+    "model": "stable-code:3b",
+    "type": "Code",
+    "tier": "1 – 5 GB",
+    "ram": 4,
+    "disk": 1.6
+  },
+  {
+    "name": "StarCoder 2 3B",
+    "model": "starcoder2:3b",
+    "type": "Code",
+    "tier": "1 – 5 GB",
+    "ram": 4,
+    "disk": 1.7
+  },
+  {
+    "name": "Granite 3.2 Vision 2B",
+    "model": "granite3.2-vision:2b",
+    "type": "Vision",
+    "tier": "1 – 5 GB",
+    "ram": 5,
+    "disk": 2.4
+  },
+  {
+    "name": "Gemma 3 4B",
+    "model": "gemma3:4b",
+    "type": "Vision",
+    "tier": "6 – 16 GB",
+    "ram": 6,
+    "disk": 3.3
+  },
   {
     "name": "Llama 3.2 3B",
     "model": "llama3.2:3b",
     "type": "Chat",
-    "tier": "Basic",
+    "tier": "6 – 16 GB",
     "ram": 6,
     "disk": 2
   },
   {
-    "name": "Mistral 7B",
-    "model": "mistral:7b",
+    "name": "LLaVA Phi 3",
+    "model": "llava-phi3:3.8b",
+    "type": "Vision",
+    "tier": "6 – 16 GB",
+    "ram": 6,
+    "disk": 2.9
+  },
+  {
+    "name": "Qwen 3 4B",
+    "model": "qwen3:4b",
     "type": "Chat",
-    "tier": "Basic",
+    "tier": "6 – 16 GB",
+    "ram": 6,
+    "disk": 2.6
+  },
+  {
+    "name": "Aya 8B",
+    "model": "aya:8b",
+    "type": "Chat",
+    "tier": "6 – 16 GB",
     "ram": 8,
-    "disk": 4.1
+    "disk": 4.8
+  },
+  {
+    "name": "Aya Expanse 8B",
+    "model": "aya-expanse:8b",
+    "type": "Chat",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 5.1
+  },
+  {
+    "name": "BakLLaVA 7B",
+    "model": "bakllava:7b",
+    "type": "Vision",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 4.7
+  },
+  {
+    "name": "Bespoke MiniCheck 7B",
+    "model": "bespoke-minicheck:7b",
+    "type": "Safety",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 4.7
+  },
+  {
+    "name": "CodeGemma 7B",
+    "model": "codegemma:7b",
+    "type": "Code",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 5
+  },
+  {
+    "name": "CodeQwen 7B",
+    "model": "codeqwen:7b",
+    "type": "Code",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 4.2
+  },
+  {
+    "name": "Cogito 8B",
+    "model": "cogito:8b",
+    "type": "Chat",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 4.9
+  },
+  {
+    "name": "Command R7B",
+    "model": "command-r7b:7b",
+    "type": "Chat",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 5.1
+  },
+  {
+    "name": "DeepSeek LLM 7B",
+    "model": "deepseek-llm:7b",
+    "type": "Chat",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 4
+  },
+  {
+    "name": "DeepSeek R1 7B",
+    "model": "deepseek-r1:7b",
+    "type": "Reasoning",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 4.7
+  },
+  {
+    "name": "Dolphin 3 8B",
+    "model": "dolphin3:8b",
+    "type": "Chat",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 4.9,
+    "uncensored": true
+  },
+  {
+    "name": "Dolphin Mistral 7B",
+    "model": "dolphin-mistral:7b",
+    "type": "Chat",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 4.1,
+    "uncensored": true
+  },
+  {
+    "name": "EXAONE Deep 7.8B",
+    "model": "exaone-deep:7.8b",
+    "type": "Reasoning",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 4.8
+  },
+  {
+    "name": "Falcon 3 7B",
+    "model": "falcon3:7b",
+    "type": "Text",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 4.6
   },
   {
     "name": "Gemma 7B",
     "model": "gemma:7b",
     "type": "Text",
-    "tier": "Basic",
+    "tier": "6 – 16 GB",
     "ram": 8,
     "disk": 5
   },
   {
-    "name": "Qwen 2.5 7B",
-    "model": "qwen2.5:7b",
+    "name": "Granite 3.3 8B",
+    "model": "granite3.3:8b",
     "type": "Chat",
-    "tier": "Basic",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 4.9
+  },
+  {
+    "name": "Hermes 3 8B",
+    "model": "hermes3:8b",
+    "type": "Chat",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 4.7,
+    "uncensored": true
+  },
+  {
+    "name": "Llama 3 8B",
+    "model": "llama3:8b",
+    "type": "Chat",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 4.7
+  },
+  {
+    "name": "Llama 3 ChatQA 8B",
+    "model": "llama3-chatqa:8b",
+    "type": "Chat",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 4.7
+  },
+  {
+    "name": "Llama 3.1 8B",
+    "model": "llama3.1:8b",
+    "type": "Text",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 4.7
+  },
+  {
+    "name": "Llama Guard 3 8B",
+    "model": "llama-guard3:8b",
+    "type": "Safety",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 4.9
+  },
+  {
+    "name": "LLaVA 7B",
+    "model": "llava:7b",
+    "type": "Vision",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 4.7
+  },
+  {
+    "name": "LLaVA Llama 3 8B",
+    "model": "llava-llama3:8b",
+    "type": "Vision",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 5.5
+  },
+  {
+    "name": "Magicoder 7B",
+    "model": "magicoder:7b",
+    "type": "Code",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 3.8
+  },
+  {
+    "name": "Marco o1 7B",
+    "model": "marco-o1:7b",
+    "type": "Reasoning",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 4.7
+  },
+  {
+    "name": "Mistral 7B",
+    "model": "mistral:7b",
+    "type": "Chat",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 4.1
+  },
+  {
+    "name": "Mistral OpenOrca 7B",
+    "model": "mistral-openorca:7b",
+    "type": "Chat",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 4.1
+  },
+  {
+    "name": "Neural Chat 7B",
+    "model": "neural-chat:7b",
+    "type": "Chat",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 4.1
+  },
+  {
+    "name": "OLMo 2 7B",
+    "model": "olmo2:7b",
+    "type": "Text",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 4.5
+  },
+  {
+    "name": "OpenChat 7B",
+    "model": "openchat:7b",
+    "type": "Chat",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 4.1
+  },
+  {
+    "name": "OpenCoder 8B",
+    "model": "opencoder:8b",
+    "type": "Code",
+    "tier": "6 – 16 GB",
     "ram": 8,
     "disk": 4.7
   },
@@ -84,98 +616,505 @@
     "name": "OpenHermes 7B",
     "model": "openhermes",
     "type": "Chat",
-    "tier": "Basic",
+    "tier": "6 – 16 GB",
     "ram": 8,
-    "disk": 4
+    "disk": 4,
+    "uncensored": true
   },
-
   {
-    "name": "Llama 3.1 8B",
-    "model": "llama3.1:8b",
-    "type": "Text",
-    "tier": "Pro",
+    "name": "OpenThinker 7B",
+    "model": "openthinker:7b",
+    "type": "Reasoning",
+    "tier": "6 – 16 GB",
     "ram": 8,
     "disk": 4.7
   },
   {
-    "name": "Llama 3.2 11B Vision",
-    "model": "llama3.2-vision",
-    "type": "Vision",
-    "tier": "Pro",
-    "ram": 16,
-    "disk": 7
-  },
-  {
-    "name": "Qwen 2.5 14B",
-    "model": "qwen2.5:14b",
+    "name": "Qwen 2.5 7B",
+    "model": "qwen2.5:7b",
     "type": "Chat",
-    "tier": "Pro",
-    "ram": 16,
-    "disk": 9
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 4.7
   },
   {
-    "name": "DeepSeek Coder 6.7B",
-    "model": "deepseek-coder",
+    "name": "Qwen 2.5 VL 7B",
+    "model": "qwen2.5vl:7b",
+    "type": "Vision",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 6
+  },
+  {
+    "name": "Sailor 2 8B",
+    "model": "sailor2:8b",
+    "type": "Chat",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 5.2
+  },
+  {
+    "name": "SQLCoder 7B",
+    "model": "sqlcoder:7b",
     "type": "Code",
-    "tier": "Pro",
-    "ram": 16,
-    "disk": 7
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 4.1
+  },
+  {
+    "name": "Starling LM 7B",
+    "model": "starling-lm:7b",
+    "type": "Chat",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 4.1
+  },
+  {
+    "name": "Tulu 3 8B",
+    "model": "tulu3:8b",
+    "type": "Chat",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 4.9
+  },
+  {
+    "name": "Vicuna 7B",
+    "model": "vicuna:7b",
+    "type": "Chat",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 3.8
+  },
+  {
+    "name": "Wizard Vicuna 7B",
+    "model": "wizard-vicuna-uncensored:7b",
+    "type": "Chat",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 3.8,
+    "uncensored": true
+  },
+  {
+    "name": "WizardCoder Python 7B",
+    "model": "wizardcoder:7b-python",
+    "type": "Code",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 4.1
+  },
+  {
+    "name": "WizardLM 2 7B",
+    "model": "wizardlm2:7b",
+    "type": "Chat",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 4.1
+  },
+  {
+    "name": "Zephyr 7B",
+    "model": "zephyr:7b",
+    "type": "Chat",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 4.1
+  },
+  {
+    "name": "CodeGeeX 4 9B",
+    "model": "codegeex4:9b",
+    "type": "Code",
+    "tier": "6 – 16 GB",
+    "ram": 10,
+    "disk": 5.5
+  },
+  {
+    "name": "Gemma 2 9B",
+    "model": "gemma2:9b",
+    "type": "Chat",
+    "tier": "6 – 16 GB",
+    "ram": 10,
+    "disk": 5.4
+  },
+  {
+    "name": "GLM 4 9B",
+    "model": "glm4:9b",
+    "type": "Chat",
+    "tier": "6 – 16 GB",
+    "ram": 10,
+    "disk": 5.5
+  },
+  {
+    "name": "Qwen 3 8B",
+    "model": "qwen3:8b",
+    "type": "Chat",
+    "tier": "6 – 16 GB",
+    "ram": 10,
+    "disk": 5.2
+  },
+  {
+    "name": "ShieldGemma 9B",
+    "model": "shieldgemma:9b",
+    "type": "Safety",
+    "tier": "6 – 16 GB",
+    "ram": 10,
+    "disk": 5.8
+  },
+  {
+    "name": "Yi Coder 9B",
+    "model": "yi-coder:9b",
+    "type": "Code",
+    "tier": "6 – 16 GB",
+    "ram": 10,
+    "disk": 5
+  },
+  {
+    "name": "MiniCPM-V 8B",
+    "model": "minicpm-v:8b",
+    "type": "Vision",
+    "tier": "6 – 16 GB",
+    "ram": 12,
+    "disk": 5.5
+  },
+  {
+    "name": "Mistral NeMo 12B",
+    "model": "mistral-nemo:12b",
+    "type": "Chat",
+    "tier": "6 – 16 GB",
+    "ram": 12,
+    "disk": 7.1
+  },
+  {
+    "name": "Nous Hermes 2",
+    "model": "nous-hermes2:10.7b",
+    "type": "Chat",
+    "tier": "6 – 16 GB",
+    "ram": 12,
+    "disk": 6.1,
+    "uncensored": true
+  },
+  {
+    "name": "Solar 10.7B",
+    "model": "solar:10.7b",
+    "type": "Text",
+    "tier": "6 – 16 GB",
+    "ram": 12,
+    "disk": 6.1
   },
   {
     "name": "CodeLlama 13B",
     "model": "codellama:13b",
     "type": "Code",
-    "tier": "Pro",
+    "tier": "6 – 16 GB",
     "ram": 16,
     "disk": 8
+  },
+  {
+    "name": "CodeUp 13B",
+    "model": "codeup:13b",
+    "type": "Code",
+    "tier": "6 – 16 GB",
+    "ram": 16,
+    "disk": 7.4
+  },
+  {
+    "name": "DeepSeek Coder 6.7B",
+    "model": "deepseek-coder",
+    "type": "Code",
+    "tier": "6 – 16 GB",
+    "ram": 16,
+    "disk": 7
+  },
+  {
+    "name": "DeepSeek Coder V2 16B",
+    "model": "deepseek-coder-v2:16b",
+    "type": "Code",
+    "tier": "6 – 16 GB",
+    "ram": 16,
+    "disk": 8.9
+  },
+  {
+    "name": "DeepSeek R1 14B",
+    "model": "deepseek-r1:14b",
+    "type": "Reasoning",
+    "tier": "6 – 16 GB",
+    "ram": 16,
+    "disk": 9
+  },
+  {
+    "name": "DeepSeek V2 16B",
+    "model": "deepseek-v2:16b",
+    "type": "Chat",
+    "tier": "6 – 16 GB",
+    "ram": 16,
+    "disk": 8.9
+  },
+  {
+    "name": "Dolphin Llama 3 8B",
+    "model": "dolphin-llama3:8b",
+    "type": "Chat",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 4.7,
+    "uncensored": true
+  },
+  {
+    "name": "DolphinCoder 7B",
+    "model": "dolphincoder:7b",
+    "type": "Code",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 4.2,
+    "uncensored": true
+  },
+  {
+    "name": "EverythingLM 13B",
+    "model": "everythinglm:13b",
+    "type": "Chat",
+    "tier": "6 – 16 GB",
+    "ram": 16,
+    "disk": 7.4
+  },
+  {
+    "name": "Gemma 3 12B",
+    "model": "gemma3:12b",
+    "type": "Vision",
+    "tier": "6 – 16 GB",
+    "ram": 16,
+    "disk": 8.1
+  },
+  {
+    "name": "GPT-OSS 20B",
+    "model": "gpt-oss:20b",
+    "type": "Reasoning",
+    "tier": "6 – 16 GB",
+    "ram": 16,
+    "disk": 14
+  },
+  {
+    "name": "Llama 2 Uncensored 7B",
+    "model": "llama2-uncensored:7b",
+    "type": "Chat",
+    "tier": "6 – 16 GB",
+    "ram": 8,
+    "disk": 3.8,
+    "uncensored": true
+  },
+  {
+    "name": "Llama 3.2 11B Vision",
+    "model": "llama3.2-vision",
+    "type": "Vision",
+    "tier": "6 – 16 GB",
+    "ram": 16,
+    "disk": 7
+  },
+  {
+    "name": "LLaVA 13B",
+    "model": "llava:13b",
+    "type": "Vision",
+    "tier": "6 – 16 GB",
+    "ram": 16,
+    "disk": 8
+  },
+  {
+    "name": "OLMo 2 13B",
+    "model": "olmo2:13b",
+    "type": "Text",
+    "tier": "6 – 16 GB",
+    "ram": 16,
+    "disk": 8.4
+  },
+  {
+    "name": "Phi 4 14B",
+    "model": "phi4:14b",
+    "type": "Chat",
+    "tier": "6 – 16 GB",
+    "ram": 16,
+    "disk": 9.1
+  },
+  {
+    "name": "Qwen 2.5 14B",
+    "model": "qwen2.5:14b",
+    "type": "Chat",
+    "tier": "6 – 16 GB",
+    "ram": 16,
+    "disk": 9
+  },
+  {
+    "name": "Qwen 2.5 Coder 14B",
+    "model": "qwen2.5-coder:14b",
+    "type": "Code",
+    "tier": "6 – 16 GB",
+    "ram": 16,
+    "disk": 9
+  },
+  {
+    "name": "StarCoder 2 15B",
+    "model": "starcoder2:15b",
+    "type": "Code",
+    "tier": "6 – 16 GB",
+    "ram": 16,
+    "disk": 9.1
+  },
+  {
+    "name": "WizardLM Uncensored 13B",
+    "model": "wizardlm-uncensored:13b",
+    "type": "Chat",
+    "tier": "6 – 16 GB",
+    "ram": 16,
+    "disk": 7.4,
+    "uncensored": true
+  },
+  {
+    "name": "Codestral 22B",
+    "model": "codestral:22b",
+    "type": "Code",
+    "tier": "17 – 32 GB",
+    "ram": 24,
+    "disk": 13
+  },
+  {
+    "name": "Devstral 24B",
+    "model": "devstral:24b",
+    "type": "Code",
+    "tier": "17 – 32 GB",
+    "ram": 24,
+    "disk": 14
+  },
+  {
+    "name": "Dolphin Mixtral 8x7B",
+    "model": "dolphin-mixtral:8x7b",
+    "type": "Chat",
+    "tier": "17 – 32 GB",
+    "ram": 24,
+    "disk": 26,
+    "uncensored": true
+  },
+  {
+    "name": "Magistral 24B",
+    "model": "magistral:24b",
+    "type": "Reasoning",
+    "tier": "17 – 32 GB",
+    "ram": 24,
+    "disk": 14
+  },
+  {
+    "name": "Mistral Small 22B",
+    "model": "mistral-small:22b",
+    "type": "Chat",
+    "tier": "17 – 32 GB",
+    "ram": 24,
+    "disk": 13
   },
   {
     "name": "Mixtral 8x7B",
     "model": "mixtral:8x7b",
     "type": "Chat",
-    "tier": "Pro",
+    "tier": "17 – 32 GB",
     "ram": 24,
     "disk": 26
   },
-
   {
-    "name": "Llama 3.1 70B",
-    "model": "llama3.1:70b",
+    "name": "Notux 8x7B",
+    "model": "notux:8x7b",
     "type": "Chat",
-    "tier": "Max",
-    "ram": 64,
-    "disk": 40
+    "tier": "17 – 32 GB",
+    "ram": 24,
+    "disk": 26
   },
   {
-    "name": "Qwen 2.5 72B",
-    "model": "qwen2.5:72b",
+    "name": "Nous Hermes 2 Mixtral",
+    "model": "nous-hermes2-mixtral:8x7b",
     "type": "Chat",
-    "tier": "Max",
-    "ram": 64,
-    "disk": 45
+    "tier": "17 – 32 GB",
+    "ram": 24,
+    "disk": 26,
+    "uncensored": true
   },
   {
-    "name": "DeepSeek Coder 33B",
-    "model": "deepseek-coder:33b",
-    "type": "Code",
-    "tier": "Max",
-    "ram": 48,
+    "name": "Solar Pro 22B",
+    "model": "solar-pro:22b",
+    "type": "Text",
+    "tier": "17 – 32 GB",
+    "ram": 24,
+    "disk": 13
+  },
+  {
+    "name": "DeepSeek R1 32B",
+    "model": "deepseek-r1:32b",
+    "type": "Reasoning",
+    "tier": "17 – 32 GB",
+    "ram": 32,
     "disk": 20
   },
   {
-    "name": "Mixtral 8x22B",
-    "model": "mixtral:8x22b",
+    "name": "EXAONE 3.5 32B",
+    "model": "exaone3.5:32b",
     "type": "Chat",
-    "tier": "Max",
-    "ram": 64,
-    "disk": 80
+    "tier": "17 – 32 GB",
+    "ram": 32,
+    "disk": 19
   },
   {
-    "name": "Command R+",
-    "model": "command-r-plus",
+    "name": "Gemma 2 27B",
+    "model": "gemma2:27b",
     "type": "Chat",
-    "tier": "Max",
-    "ram": 48,
-    "disk": 35
+    "tier": "17 – 32 GB",
+    "ram": 32,
+    "disk": 16
+  },
+  {
+    "name": "Gemma 3 27B",
+    "model": "gemma3:27b",
+    "type": "Vision",
+    "tier": "17 – 32 GB",
+    "ram": 32,
+    "disk": 17
+  },
+  {
+    "name": "Phind CodeLlama 34B",
+    "model": "phind-codellama:34b",
+    "type": "Code",
+    "tier": "17 – 32 GB",
+    "ram": 32,
+    "disk": 19
+  },
+  {
+    "name": "Qwen 2.5 32B",
+    "model": "qwen2.5:32b",
+    "type": "Chat",
+    "tier": "17 – 32 GB",
+    "ram": 32,
+    "disk": 20
+  },
+  {
+    "name": "Qwen 2.5 Coder 32B",
+    "model": "qwen2.5-coder:32b",
+    "type": "Code",
+    "tier": "17 – 32 GB",
+    "ram": 32,
+    "disk": 20
+  },
+  {
+    "name": "Qwen 2.5 VL 32B",
+    "model": "qwen2.5vl:32b",
+    "type": "Vision",
+    "tier": "17 – 32 GB",
+    "ram": 32,
+    "disk": 21
+  },
+  {
+    "name": "Qwen 3 32B",
+    "model": "qwen3:32b",
+    "type": "Chat",
+    "tier": "17 – 32 GB",
+    "ram": 32,
+    "disk": 20
+  },
+  {
+    "name": "Qwen 3 Coder 30B",
+    "model": "qwen3-coder:30b",
+    "type": "Code",
+    "tier": "17 – 32 GB",
+    "ram": 32,
+    "disk": 19
   }
 ]

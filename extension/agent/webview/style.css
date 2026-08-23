@@ -1,0 +1,835 @@
+/*
+ * La chat dell'agente dentro VS Code.
+ *
+ * Prende i colori dal tema dell'editor invece di imporne di suoi: un pannello
+ * che stona con il codice accanto sembra un ospite, non uno strumento. La forma
+ * è quella di Quadra AI — monocromatica, poco cromo, molto respiro — tradotta
+ * nelle variabili di VS Code.
+ */
+
+:root {
+  --line: color-mix(in srgb, var(--vscode-foreground) 12%, transparent);
+  --line-soft: color-mix(in srgb, var(--vscode-foreground) 7%, transparent);
+  --muted: color-mix(in srgb, var(--vscode-foreground) 62%, transparent);
+  --faint: color-mix(in srgb, var(--vscode-foreground) 42%, transparent);
+  --raise: color-mix(in srgb, var(--vscode-foreground) 4%, transparent);
+  --accent: var(--vscode-textLink-foreground);
+  --ok: var(--vscode-charts-green, #3fb950);
+  --warn: var(--vscode-charts-yellow, #d29922);
+  --bad: var(--vscode-errorForeground, #f85149);
+  --radius: 8px;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  font: var(--vscode-font-weight) 13px / 1.55 var(--vscode-font-family);
+  color: var(--vscode-foreground);
+  background: var(--vscode-editor-background);
+  overflow: hidden;
+}
+
+/* ---------------- barra in alto ---------------- */
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--vscode-editor-background);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: auto;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.brand .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.brand.busy .dot {
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+button {
+  font: inherit;
+  color: var(--vscode-foreground);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 3px 7px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+button:hover {
+  background: var(--raise);
+}
+
+button:focus-visible {
+  outline: 1px solid var(--vscode-focusBorder);
+  outline-offset: 1px;
+}
+
+button.chip {
+  border-color: var(--line);
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+button.chip:hover {
+  color: var(--vscode-foreground);
+  border-color: color-mix(in srgb, var(--vscode-foreground) 24%, transparent);
+}
+
+button.primary {
+  color: var(--vscode-button-foreground);
+  background: var(--vscode-button-background);
+}
+
+button.primary:hover {
+  background: var(--vscode-button-hoverBackground, var(--vscode-button-background));
+}
+
+button.stop {
+  color: var(--bad);
+  border-color: color-mix(in srgb, var(--bad) 40%, transparent);
+}
+
+button[disabled] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.icon {
+  width: 26px;
+  padding: 3px 0;
+  text-align: center;
+  color: var(--faint);
+}
+
+.icon:hover {
+  color: var(--vscode-foreground);
+}
+
+/* ---------------- conversazione ---------------- */
+
+main {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 14px 12px 18px;
+  scrollbar-width: thin;
+}
+
+.turn {
+  margin: 0 0 14px;
+}
+
+.user {
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--raise);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.assistant {
+  padding: 1px 2px;
+  overflow-wrap: anywhere;
+}
+
+.assistant > *:first-child {
+  margin-top: 0;
+}
+
+.assistant > *:last-child {
+  margin-bottom: 0;
+}
+
+.assistant p {
+  margin: 0 0 0.7em;
+}
+
+.assistant h1,
+.assistant h2,
+.assistant h3 {
+  margin: 1.1em 0 0.5em;
+  font-size: 1.02em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.assistant ul,
+.assistant ol {
+  margin: 0 0 0.7em;
+  padding-left: 1.25em;
+}
+
+.assistant li {
+  margin: 0.15em 0;
+}
+
+.assistant blockquote {
+  margin: 0 0 0.7em;
+  padding-left: 10px;
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+}
+
+.assistant a {
+  color: var(--accent);
+}
+
+code {
+  font-family: var(--vscode-editor-font-family, ui-monospace, monospace);
+  font-size: 0.92em;
+}
+
+.assistant :not(pre) > code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--vscode-textCodeBlock-background, var(--raise));
+}
+
+pre {
+  position: relative;
+  margin: 0 0 0.8em;
+  padding: 9px 11px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: var(--vscode-textCodeBlock-background, var(--raise));
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+pre code {
+  white-space: pre;
+}
+
+pre .copy {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  opacity: 0;
+  font-size: 11px;
+  color: var(--faint);
+  transition: opacity 0.12s;
+}
+
+pre:hover .copy {
+  opacity: 1;
+}
+
+.caret {
+  display: inline-block;
+  width: 6px;
+  height: 1em;
+  margin-left: 1px;
+  vertical-align: -0.15em;
+  background: var(--accent);
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---------------- righe dei tool ---------------- */
+
+.tool {
+  margin: 0 0 6px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.tool-head {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  width: 100%;
+  padding: 5px 9px;
+  text-align: left;
+  border: 0;
+  border-radius: 0;
+  font-size: 12px;
+}
+
+.tool-head:hover {
+  background: var(--raise);
+}
+
+.tool-head .name {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.tool-head .arg {
+  color: var(--muted);
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tool-head .badge {
+  margin-left: auto;
+  font-size: 10.5px;
+  color: var(--faint);
+  white-space: nowrap;
+}
+
+.tool.running .name::after {
+  content: "…";
+  color: var(--faint);
+}
+
+.tool.bad {
+  border-color: color-mix(in srgb, var(--bad) 35%, transparent);
+}
+
+.tool.bad .badge {
+  color: var(--bad);
+}
+
+.plus {
+  color: var(--ok);
+}
+
+.minus {
+  color: var(--bad);
+}
+
+.tool-body {
+  display: none;
+  border-top: 1px solid var(--line-soft);
+}
+
+.tool.open .tool-body {
+  display: block;
+}
+
+.tool-body pre {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  max-height: 340px;
+  overflow: auto;
+  font-size: 11.5px;
+  background: transparent;
+}
+
+.out {
+  margin: 0;
+  padding: 8px 10px;
+  max-height: 300px;
+  overflow: auto;
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 11.5px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+
+.items {
+  margin: 0;
+  padding: 7px 10px;
+  list-style: none;
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.items li {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------------- diff ---------------- */
+
+.diff {
+  margin: 0;
+  max-height: 380px;
+  overflow: auto;
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 11.5px;
+  line-height: 1.5;
+  scrollbar-width: thin;
+}
+
+.diff .row {
+  display: flex;
+  white-space: pre;
+}
+
+.diff .no {
+  flex: 0 0 auto;
+  width: 40px;
+  padding: 0 6px 0 0;
+  text-align: right;
+  color: var(--faint);
+  user-select: none;
+}
+
+.diff .sign {
+  flex: 0 0 auto;
+  width: 12px;
+  text-align: center;
+  color: var(--faint);
+  user-select: none;
+}
+
+.diff .txt {
+  flex: 1 1 auto;
+  padding-right: 8px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.diff .add {
+  background: color-mix(in srgb, var(--ok) 13%, transparent);
+}
+
+.diff .add .sign {
+  color: var(--ok);
+}
+
+.diff .del {
+  background: color-mix(in srgb, var(--bad) 12%, transparent);
+}
+
+.diff .del .sign {
+  color: var(--bad);
+}
+
+.diff .skip {
+  padding: 1px 0 1px 46px;
+  color: var(--faint);
+  background: var(--line-soft);
+}
+
+/* ---------------- permessi ---------------- */
+
+.ask {
+  margin: 0 0 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+}
+
+.ask.danger {
+  border-color: color-mix(in srgb, var(--bad) 55%, transparent);
+  background: color-mix(in srgb, var(--bad) 6%, transparent);
+}
+
+.ask-head {
+  padding: 8px 10px 6px;
+  font-size: 12px;
+}
+
+.ask-head strong {
+  letter-spacing: -0.01em;
+}
+
+.ask-head .what {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 11.5px;
+  overflow-wrap: anywhere;
+}
+
+.ask .diff,
+.ask .out {
+  border-top: 1px solid var(--line-soft);
+}
+
+.ask-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.ask-actions .grow {
+  margin-left: auto;
+}
+
+.ask-note {
+  padding: 0 10px 8px;
+}
+
+.ask-note input {
+  width: 100%;
+  font: inherit;
+  font-size: 12px;
+  color: var(--vscode-input-foreground);
+  background: var(--vscode-input-background);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 7px;
+}
+
+.ask-note input:focus {
+  outline: 1px solid var(--vscode-focusBorder);
+}
+
+/* ---------------- lista di lavoro ---------------- */
+
+.todos {
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  list-style: none;
+  font-size: 12px;
+}
+
+.todos li {
+  display: flex;
+  gap: 7px;
+  padding: 1.5px 0;
+  color: var(--muted);
+}
+
+.todos li .mark {
+  flex: 0 0 auto;
+  width: 12px;
+  color: var(--faint);
+}
+
+.todos li.done {
+  color: var(--faint);
+  text-decoration: line-through;
+}
+
+.todos li.done .mark {
+  color: var(--ok);
+}
+
+.todos li.now {
+  color: var(--vscode-foreground);
+  font-weight: 500;
+}
+
+.todos li.now .mark {
+  color: var(--accent);
+}
+
+/* ---------------- note e riepiloghi ---------------- */
+
+.note {
+  margin: 0 0 10px;
+  padding: 5px 9px;
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.note.bad {
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+.recap {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0 0 12px;
+  font-size: 11.5px;
+  color: var(--faint);
+}
+
+.recap .file {
+  padding: 1px 6px;
+  border: 1px solid var(--line-soft);
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: var(--vscode-editor-font-family, monospace);
+}
+
+.recap .file:hover {
+  color: var(--vscode-foreground);
+  border-color: var(--line);
+}
+
+.link {
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* ---------------- schermata iniziale ---------------- */
+
+.hello {
+  padding: 20px 4px;
+  max-width: 620px;
+}
+
+.hello h2 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.hello p {
+  margin: 0 0 14px;
+  color: var(--muted);
+}
+
+.hello .grid {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+
+.hello .card {
+  padding: 8px 10px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  cursor: pointer;
+  text-align: left;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.hello .card:hover {
+  border-color: var(--line);
+  color: var(--vscode-foreground);
+  background: var(--raise);
+}
+
+.hello .card b {
+  display: block;
+  color: var(--vscode-foreground);
+  font-weight: 600;
+  margin-bottom: 1px;
+}
+
+.hello .keys {
+  margin-top: 16px;
+  font-size: 11.5px;
+  color: var(--faint);
+}
+
+kbd {
+  padding: 0 4px;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 10.5px;
+}
+
+/* ---------------- composer ---------------- */
+
+footer {
+  flex: 0 0 auto;
+  padding: 8px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.box {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--vscode-input-background);
+  transition: border-color 0.12s;
+}
+
+.box:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  max-height: 220px;
+  padding: 9px 11px 4px;
+  font: inherit;
+  color: var(--vscode-input-foreground);
+  background: transparent;
+  border: 0;
+  resize: none;
+  outline: none;
+  scrollbar-width: thin;
+}
+
+textarea::placeholder {
+  color: var(--faint);
+}
+
+.tools-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 6px 6px;
+}
+
+.tools-row .grow {
+  margin-left: auto;
+}
+
+.hint {
+  padding: 5px 3px 0;
+  font-size: 11px;
+  color: var(--faint);
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ---------------- suggerimenti (@ e /) ---------------- */
+
+.suggest {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 100%;
+  max-height: 240px;
+  overflow-y: auto;
+  margin-bottom: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--vscode-dropdown-background, var(--vscode-editor-background));
+  box-shadow: 0 8px 24px rgb(0 0 0 / 35%);
+  z-index: 20;
+  scrollbar-width: thin;
+}
+
+.suggest:empty,
+.suggest[hidden] {
+  display: none;
+}
+
+.suggest .row {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 4px 9px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.suggest .row .sub {
+  color: var(--faint);
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.suggest .row.on,
+.suggest .row:hover {
+  background: var(--vscode-list-activeSelectionBackground);
+  color: var(--vscode-list-activeSelectionForeground);
+}
+
+.wrap {
+  position: relative;
+}
+
+/* ---------------- cronologia sessioni ---------------- */
+
+.sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  background: var(--vscode-editor-background);
+}
+
+.sheet[hidden] {
+  display: none;
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line-soft);
+  font-weight: 600;
+}
+
+.sheet-list {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 6px;
+}
+
+.sheet-list .row {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 6px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.sheet-list .row:hover {
+  background: var(--raise);
+}
+
+.sheet-list .row .when {
+  margin-left: auto;
+  color: var(--faint);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.sheet-list .empty {
+  padding: 20px 10px;
+  color: var(--faint);
+  text-align: center;
+}

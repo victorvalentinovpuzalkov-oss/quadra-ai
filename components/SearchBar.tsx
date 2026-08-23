@@ -1,23 +1,27 @@
-export default function SearchBar() {
+"use client";
+
+import { IconSearch } from "./Icons";
+
+type Props = {
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+};
+
+export default function SearchBar({
+  value,
+  onChange,
+  placeholder = "Cerca un modello…",
+}: Props) {
   return (
-    <div
-      style={{
-        width: "100%",
-        marginBottom: 50,
-      }}
-    >
+    <div className="search">
+      <IconSearch />
       <input
-        placeholder="Cerca un modello..."
-        style={{
-          width: "100%",
-          height: 64,
-          borderRadius: 20,
-          border: "1px solid #e5e5e5",
-          background: "#fafafa",
-          padding: "0 24px",
-          fontSize: 18,
-          outline: "none",
-        }}
+        type="search"
+        value={value}
+        placeholder={placeholder}
+        onChange={(event) => onChange(event.target.value)}
+        aria-label="Cerca un modello"
       />
     </div>
   );

@@ -1,90 +1,49 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import LanguagePicker from "./LanguagePicker";
+import TransitionLink from "./TransitionLink";
+import { useI18n } from "../lib/i18n";
+
 export default function Navbar() {
+  const { t } = useI18n();
+  const [stuck, setStuck] = useState(false);
+
+  useEffect(() => {
+    function onScroll() {
+      setStuck(window.scrollY > 24);
+    }
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header
-      style={{
-        position: "fixed",
-        top: 0,
-        left: 0,
-        right: 0,
-        height: 76,
-        display: "flex",
-        justifyContent: "center",
-        zIndex: 999,
-        backdropFilter: "blur(18px)",
-        background: "rgba(255,255,255,.82)",
-        borderBottom: "1px solid #ececec"
-      }}
-    >
-      <div
-        style={{
-          width: "100%",
-          maxWidth: 1400,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          padding: "0 40px"
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 16
-          }}
-        >
-          <div
-            style={{
-              width: 42,
-              height: 42,
-              borderRadius: 14,
-              background: "#111",
-              color: "#fff",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontWeight: 800,
-              fontSize: 20
-            }}
-          >
-            Q
-          </div>
+    <header className={`landing-nav${stuck ? " stuck" : ""}`}>
+      <div className="inner">
+        <Link href="/" className="sidebar-brand" style={{ padding: 0 }}>
+          <span className="mark">Q</span>
+          <span className="brand-name">Quadra AI</span>
+        </Link>
 
-          <h2
-            style={{
-              fontSize: 24,
-              fontWeight: 700
-            }}
-          >
-            Quadra AI
-          </h2>
+        <span className="grow" />
+
+        <nav className="landing-links">
+          <a href="#piattaforma">{t("nav.platform")}</a>
+          <a href="#modelli">{t("nav.models")}</a>
+          <a href="#come-funziona">{t("nav.how")}</a>
+          <TransitionLink href="/extension">{t("nav.extension")}</TransitionLink>
+        </nav>
+
+        <div className="nav-lang">
+          <LanguagePicker compact />
         </div>
 
-        <div
-          style={{
-            display: "flex",
-            gap: 42,
-            color: "#666",
-            fontSize: 15
-          }}
-        >
-          <a>Modelli</a>
-          <a>Categorie</a>
-          <a>Download</a>
-          <a>Community</a>
-        </div>
-
-        <button
-          style={{
-            border: "none",
-            background: "#111",
-            color: "#fff",
-            borderRadius: 999,
-            padding: "14px 24px",
-            fontWeight: 600
-          }}
-        >
-          Accedi
-        </button>
+        <TransitionLink href="/chat" className="btn btn-primary btn-sm">
+          {t("action.openApp")}
+        </TransitionLink>
       </div>
     </header>
   );

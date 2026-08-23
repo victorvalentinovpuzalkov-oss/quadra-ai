@@ -1,0 +1,317 @@
+{
+  "name": "quadra-ai",
+  "displayName": "Quadra AI",
+  "description": "Quadra Code: l'agente locale che legge il progetto, applica le modifiche e lancia i comandi, senza uscire da VS Code.",
+  "version": "0.2.0",
+  "publisher": "quadra",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "ollama",
+    "ai",
+    "agent",
+    "chat",
+    "local"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "quadra.chat",
+        "title": "Apri Quadra Code",
+        "category": "Quadra AI",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "quadra.agent",
+        "title": "Apri l'agente in un pannello",
+        "category": "Quadra AI",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "quadra.agentNew",
+        "title": "Nuova sessione dell'agente",
+        "category": "Quadra AI",
+        "icon": "$(add)"
+      },
+      {
+        "command": "quadra.agentModel",
+        "title": "Scegli il modello dell'agente",
+        "category": "Quadra AI",
+        "icon": "$(chip)"
+      },
+      {
+        "command": "quadra.agentMode",
+        "title": "Cambia i permessi dell'agente",
+        "category": "Quadra AI",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "quadra.agentUndo",
+        "title": "Annulla le modifiche dell'ultimo turno",
+        "category": "Quadra AI",
+        "icon": "$(discard)"
+      },
+      {
+        "command": "quadra.agentInsert",
+        "title": "Manda la selezione all'agente",
+        "category": "Quadra AI",
+        "icon": "$(insert)"
+      },
+      {
+        "command": "quadra.agentSessions",
+        "title": "Sessioni salvate dell'agente",
+        "category": "Quadra AI",
+        "icon": "$(history)"
+      },
+      {
+        "command": "quadra.webChat",
+        "title": "Apri la chat del sito",
+        "category": "Quadra AI"
+      },
+      {
+        "command": "quadra.open",
+        "title": "Apri la chat del sito in una scheda",
+        "category": "Quadra AI"
+      },
+      {
+        "command": "quadra.openExternal",
+        "title": "Apri nel browser",
+        "category": "Quadra AI"
+      },
+      {
+        "command": "quadra.selectModel",
+        "title": "Scegli il modello della chat del sito",
+        "category": "Quadra AI",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "quadra.equipModels",
+        "title": "Equipaggia gli agenti di coding",
+        "category": "Quadra AI",
+        "icon": "$(checklist)"
+      },
+      {
+        "command": "quadra.downloadModel",
+        "title": "Scarica un modello",
+        "category": "Quadra AI",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "quadra.refresh",
+        "title": "Ricarica la chat del sito",
+        "category": "Quadra AI",
+        "icon": "$(refresh)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "quadra.chat",
+        "key": "ctrl+escape",
+        "mac": "cmd+escape"
+      },
+      {
+        "command": "quadra.agentInsert",
+        "key": "ctrl+alt+k",
+        "mac": "cmd+alt+k",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Quadra AI",
+      "properties": {
+        "quadra.ollama": {
+          "type": "string",
+          "default": "http://127.0.0.1:11434",
+          "description": "Indirizzo di Ollama. L'agente lo usa direttamente, quindi funziona anche a sito spento."
+        },
+        "quadra.agent.model": {
+          "type": "string",
+          "default": "",
+          "description": "Modello usato dall'agente. Sceglilo dal pulsante in cima alla chat o dal comando \"Scegli il modello dell'agente\". Meglio un modello che supporta le funzioni: qwen2.5-coder, devstral, codestral."
+        },
+        "quadra.agent.mode": {
+          "type": "string",
+          "enum": [
+            "plan",
+            "ask",
+            "edits",
+            "full"
+          ],
+          "enumDescriptions": [
+            "Piano: sola lettura, studia il codice e propone, non modifica niente.",
+            "Chiede il permesso prima di ogni modifica e di ogni comando.",
+            "Applica le modifiche ai file da sé, chiede solo per i comandi.",
+            "Fa tutto da sé; chiede solo per i comandi distruttivi."
+          ],
+          "default": "ask",
+          "description": "Quanto può fare l'agente senza chiedere."
+        },
+        "quadra.agent.allow": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "Operazioni permesse senza chiedere. Forme accettate: `Edit`, `Write(src/**)`, `Bash(npm run:*)`, `WebFetch(nodejs.org)`. Il pulsante \"Consenti sempre\" scrive qui."
+        },
+        "quadra.agent.deny": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "Operazioni vietate sempre, anche in modalità autonoma. Stessa forma di `quadra.agent.allow`; vince su tutto il resto."
+        },
+        "quadra.agent.temperature": {
+          "type": "number",
+          "default": 0.2,
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Quanto è creativo il modello. Per scrivere codice conviene tenerla bassa."
+        },
+        "quadra.agent.context": {
+          "type": "number",
+          "default": 16384,
+          "description": "Finestra di contesto passata a Ollama. Più alta legge più codice ma consuma più RAM; superata la soglia la sessione viene riassunta da sé."
+        },
+        "quadra.agent.shell": {
+          "type": "string",
+          "default": "auto",
+          "description": "Shell usata dal tool Bash: \"auto\" (PowerShell su Windows, bash altrove), \"powershell\", oppure il percorso di una shell."
+        },
+        "quadra.agent.instructions": {
+          "type": "string",
+          "default": "",
+          "editPresentation": "multilineText",
+          "description": "Istruzioni sempre aggiunte al prompt dell'agente. Per le regole di un singolo progetto conviene invece un file QUADRA.md nella sua radice."
+        },
+        "quadra.agent.unrestricted": {
+          "type": "boolean",
+          "default": true,
+          "description": "Risposte senza filtri, prediche o disclaimer: il modello gira in locale sulla tua macchina."
+        },
+        "quadra.url": {
+          "type": "string",
+          "default": "http://localhost:3000",
+          "description": "Indirizzo su cui gira il sito Quadra AI (npm run dev / npm start). Serve alla chat in iframe, non all'agente."
+        },
+        "quadra.model": {
+          "type": "string",
+          "default": "",
+          "description": "Modello di coding usato nella chat del sito (vuoto = scelta automatica)."
+        },
+        "quadra.models": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Agenti di coding equipaggiati nella chat del sito (vuoto = tutti)."
+        },
+        "quadra.openIn": {
+          "type": "string",
+          "enum": [
+            "panel",
+            "sidebar"
+          ],
+          "enumDescriptions": [
+            "Pannello nella colonna di destra dell'editor, largo come il codice (come Claude Code).",
+            "Barra laterale secondaria: più stretta, resta agganciata al bordo."
+          ],
+          "default": "panel",
+          "description": "Dove si apre la chat."
+        },
+        "quadra.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Mostra la voce Quadra AI nella barra di stato."
+        }
+      }
+    },
+    "viewsContainers": {
+      "auxiliarybar": [
+        {
+          "id": "quadra",
+          "title": "Quadra AI",
+          "icon": "icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "quadra": [
+        {
+          "type": "webview",
+          "id": "quadra.agentView",
+          "name": "Quadra Code"
+        },
+        {
+          "type": "webview",
+          "id": "quadra.sidebar",
+          "name": "Chat del sito",
+          "visibility": "collapsed"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "quadra.agentNew",
+          "when": "view == quadra.agentView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "quadra.agentModel",
+          "when": "view == quadra.agentView",
+          "group": "navigation@2"
+        },
+        {
+          "command": "quadra.agentMode",
+          "when": "view == quadra.agentView",
+          "group": "navigation@3"
+        },
+        {
+          "command": "quadra.agentSessions",
+          "when": "view == quadra.agentView",
+          "group": "navigation@4"
+        },
+        {
+          "command": "quadra.selectModel",
+          "when": "view == quadra.sidebar",
+          "group": "navigation"
+        },
+        {
+          "command": "quadra.equipModels",
+          "when": "view == quadra.sidebar",
+          "group": "navigation"
+        },
+        {
+          "command": "quadra.downloadModel",
+          "when": "view == quadra.sidebar",
+          "group": "navigation"
+        },
+        {
+          "command": "quadra.refresh",
+          "when": "view == quadra.sidebar",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "quadra.agentInsert",
+          "when": "editorHasSelection",
+          "group": "quadra@1"
+        }
+      ]
+    }
+  }
+}
